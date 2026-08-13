@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laghrissi Lavage | لغريسي لافاج</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#1e293b',
+                        accent: '#06b6d4'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Premium Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #38bdf8, #818cf8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 selection:bg-primary selection:text-white">
+
+    <div id="app">
+        <!-- Navbar (Glassmorphism) -->
+        <nav class="fixed w-full z-50 transition-all duration-300 glass shadow-sm" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-tr from-primary to-accent rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/30">
+                            <i class="fas fa-droplet text-sm sm:text-base"></i>
+                        </div>
+                        <span class="text-lg sm:text-2xl font-bold tracking-tight text-secondary" data-i18n="brand_name">سبارك كلين</span>
+                    </div>
+                    
+                    <!-- Desktop Links -->
+                    <div class="hidden lg:flex items-center gap-8 font-semibold text-slate-600 mx-auto">
+                        <a href="#prices" data-i18n="nav_prices" class="hover:text-primary transition">الأسعار والأوقات</a>
+                        <a href="#book" data-i18n="nav_book" class="hover:text-primary transition">حجز موعد</a>
+                    </div>
+
+                    <!-- Always Visible Controls (Staff + Language) -->
+                    <div class="flex items-center gap-2 sm:gap-4 font-semibold text-slate-600">
+                        <button id="btn-staff-access" class="group flex items-center gap-1 sm:gap-2 text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 px-2 sm:px-4 py-2 rounded-lg transition text-slate-700">
+                            <i class="fas fa-lock text-slate-400 group-hover:text-primary transition"></i> 
+                            <span data-i18n="nav_staff" class="hidden sm:inline">دخول العمال</span>
+                        </button>
+                        <select id="lang-select" class="bg-white border border-slate-200 text-xs sm:text-sm rounded-lg px-1 sm:px-3 py-2 outline-none cursor-pointer hover:border-primary transition focus:ring-2 focus:ring-primary/20 shadow-sm max-w-[85px] sm:max-w-none">
+                            <option value="fr" selected>Français</option>
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Page Content -->
+        <div id="main-page">
+            <!-- Hero Section -->
+            <header class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+                <!-- Background Image & Overlay -->
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=2000&q=80" alt="Premium Car Wash" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-b from-secondary/90 via-secondary/70 to-secondary/90"></div>
+                </div>
+                
+                <!-- Content -->
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in-up mt-20">
+                    <span class="inline-block py-1 px-3 rounded-full bg-primary/20 border border-primary/30 text-primary font-semibold text-sm mb-6 backdrop-blur-sm" data-i18n="hero_badge">✨ العناية الفائقة بسيارتك</span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                        <span data-i18n="hero_title_1">نُعيد لسيارتك</span> <br />
+                        <span class="text-gradient" data-i18n="hero_title_2">بريق الوكالة</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-light" data-i18n="hero_desc">خدمات غسيل وتنظيف احترافية بأعلى معايير الجودة، لأن سيارتك تستحق الأفضل.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#book" class="bg-gradient-to-r from-primary to-accent text-white px-8 py-4 rounded-xl text-lg font-bold shadow-lg shadow-primary/40 hover:scale-105 transition transform flex items-center justify-center gap-3">
+                            <i class="fas fa-calendar-check"></i> <span data-i18n="nav_book">حجز موعد الآن</span>
+                        </a>
+                        <a href="#prices" class="bg-white/10 text-white backdrop-blur-md border border-white/20 px-8 py-4 rounded-xl text-lg font-bold hover:bg-white/20 transition flex items-center justify-center gap-3">
+                            <i class="fas fa-tags"></i> <span data-i18n="nav_prices">عرض الأسعار</span>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Features Section -->
+            <section class="py-12 bg-white relative -mt-10 z-20 mx-4 md:mx-auto max-w-6xl rounded-3xl shadow-xl shadow-slate-200/50 flex flex-col md:flex-row justify-around items-center p-8 gap-8">
+                <div class="flex items-center gap-4 text-start">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg" data-i18n="feat_1_title">جودة عالية</h3>
+                        <p class="text-slate-500 text-sm" data-i18n="feat_1_desc">مواد تنظيف أصلية وآمنة</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-12 bg-slate-200"></div>
+                <div class="flex items-center gap-4 text-start">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg" data-i18n="feat_2_title">سرعة في الأداء</h3>
+                        <p class="text-slate-500 text-sm" data-i18n="feat_2_desc">لا وقت ضائع في الانتظار</p>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-12 bg-slate-200"></div>
+                <div class="flex items-center gap-4 text-start">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg" data-i18n="feat_3_title">عناية بالبيئة</h3>
+                        <p class="text-slate-500 text-sm" data-i18n="feat_3_desc">استهلاك مرشد للمياه</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prices & Hours -->
+            <section id="prices" class="py-24 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4" data-i18n="prices_main_title">خدماتنا وأسعارنا</h2>
+                        <p class="text-slate-500 max-w-2xl mx-auto" data-i18n="prices_main_desc">نقدم باقة متنوعة من الخدمات تناسب جميع أنواع السيارات وبأسعار تنافسية.</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Standard Wash -->
+                        <div class="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden hover:shadow-2xl transition duration-300 group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Small Car">
+                                <div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
+                                <h3 class="absolute bottom-4 left-6 right-6 text-2xl font-bold text-white flex justify-between items-center" dir="ltr">
+                                    <span data-i18n="price_small_title">سيارة صغيرة</span>
+                                    <i class="fas fa-car-side text-primary"></i>
+                                </h3>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-baseline gap-2 mb-6">
+                                    <span class="text-4xl font-extrabold text-slate-800">40</span>
+                                    <span class="text-lg text-slate-500 font-bold">MAD</span>
+                                </div>
+                                <ul class="space-y-3 text-slate-600 mb-8">
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_wash">غسيل خارجي بالشامبو</span></li>
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_vac">تنظيف داخلي بالمكنسة</span></li>
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_tire">تلميع الإطارات</span></li>
+                                </ul>
+                                <a href="#book" class="block w-full text-center bg-slate-100 text-slate-800 font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition" data-i18n="nav_book">حجز موعد</a>
+                            </div>
+                        </div>
+
+                        <!-- SUV Wash -->
+                        <div class="bg-secondary text-white rounded-3xl shadow-xl shadow-primary/20 border border-secondary relative overflow-hidden transform md:-translate-y-4">
+                            <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-4 py-1 rounded-bl-xl z-10" data-i18n="badge_popular">الأكثر طلباً</div>
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1550344059-e3144d1872b2?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-60" alt="SUV">
+                                <h3 class="absolute bottom-4 left-6 right-6 text-2xl font-bold text-white flex justify-between items-center" dir="ltr">
+                                    <span data-i18n="price_large_title">سيارة كبيرة / 4x4</span>
+                                    <i class="fas fa-truck-pickup text-primary"></i>
+                                </h3>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-baseline gap-2 mb-6">
+                                    <span class="text-4xl font-extrabold">50</span>
+                                    <span class="text-lg text-slate-300 font-bold">MAD</span>
+                                </div>
+                                <ul class="space-y-3 text-slate-300 mb-8">
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_wash">غسيل خارجي مكثف</span></li>
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_vac">تنظيف داخلي شامل</span></li>
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_tire">تلميع الإطارات والزجاج</span></li>
+                                </ul>
+                                <a href="#book" class="block w-full text-center bg-gradient-to-r from-primary to-accent text-white font-bold py-3 rounded-xl hover:shadow-lg transition" data-i18n="nav_book">حجز موعد</a>
+                            </div>
+                        </div>
+
+                        <!-- Carpet Wash -->
+                        <div class="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden hover:shadow-2xl transition duration-300 group">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Carpet">
+                                <div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
+                                <h3 class="absolute bottom-4 left-6 right-6 text-2xl font-bold text-white flex justify-between items-center" dir="ltr">
+                                    <span data-i18n="price_carpet_title">غسيل الزرابي</span>
+                                    <i class="fas fa-scroll text-primary"></i>
+                                </h3>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-baseline gap-2 mb-6">
+                                    <span class="text-4xl font-extrabold text-slate-800">15</span>
+                                    <span class="text-lg text-slate-500 font-bold" data-i18n="per_meter">MAD / m²</span>
+                                </div>
+                                <ul class="space-y-3 text-slate-600 mb-8">
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_deep">غسيل عميق للزرابي</span></li>
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_smell">إزالة البقع والروائح</span></li>
+                                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-primary"></i> <span data-i18n="inc_dry">تجفيف احترافي</span></li>
+                                </ul>
+                                <a href="#book" class="block w-full text-center bg-slate-100 text-slate-800 font-bold py-3 rounded-xl hover:bg-primary hover:text-white transition" data-i18n="nav_book">حجز موعد</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 bg-blue-50/50 border border-blue-100 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-sm text-xl">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800" data-i18n="hours_title">أوقات العمل</h4>
+                                <p class="text-slate-600 text-sm" data-i18n="hours_desc">يومياً من 09:00 صباحاً إلى 08:00 ليلاً</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-amber-600 font-medium bg-amber-50 px-4 py-2 rounded-lg" data-i18n="price_note">* هذه الأثمنة مبدئية وتتغير حسب حالة السيارة وحجمها.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Booking Form -->
+            <section id="book" class="py-24 bg-white relative overflow-hidden">
+                <!-- Decorative BG -->
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+                    <div class="absolute -top-[10%] -right-[10%] w-[40%] h-[60%] rounded-full bg-primary/5 blur-3xl"></div>
+                    <div class="absolute -bottom-[10%] -left-[10%] w-[40%] h-[60%] rounded-full bg-accent/5 blur-3xl"></div>
+                </div>
+
+                <div class="max-w-5xl mx-auto px-4 relative z-10">
+                    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col md:flex-row">
+                        <!-- Info Side -->
+                        <div class="bg-secondary text-white p-10 md:w-2/5 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1550344059-e3144d1872b2?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center"></div>
+                            <div class="relative z-10">
+                                <h2 class="text-3xl font-bold mb-4" data-i18n="book_title">احجز موعدك الآن</h2>
+                                <p class="text-slate-300 mb-8" data-i18n="book_subtitle">وفر وقتك واحجز موعداً لغسيل سيارتك بخطوات بسيطة. سنتواصل معك لتأكيد الموعد بأقرب وقت.</p>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-primary">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                        <div dir="ltr" class="text-end">+212 600 000 000</div>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-primary">
+                                            <i class="fas fa-location-dot"></i>
+                                        </div>
+                                        <div>الشارع الرئيسي، المدينة</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Side -->
+                        <div class="p-10 md:w-3/5 bg-white">
+                            <form id="booking-form" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-bold text-slate-700" data-i18n="label_fname">الاسم الشخصي</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400"><i class="fas fa-user"></i></div>
+                                            <input type="text" class="w-full pl-3 pr-10 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-slate-50 focus:bg-white" required>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-bold text-slate-700" data-i18n="label_lname">الاسم العائلي</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400"><i class="fas fa-user"></i></div>
+                                            <input type="text" class="w-full pl-3 pr-10 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-slate-50 focus:bg-white" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-bold text-slate-700" data-i18n="label_phone">رقم الهاتف</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400"><i class="fas fa-phone"></i></div>
+                                            <input type="tel" class="w-full pl-3 pr-10 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-slate-50 focus:bg-white text-start" dir="ltr" required>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-bold text-slate-700" data-i18n="label_plate">رقم السيارة</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400"><i class="fas fa-car"></i></div>
+                                            <input type="text" class="w-full pl-3 pr-10 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition bg-slate-50 focus:bg-white uppercase text-center" dir="ltr" placeholder="12345 | A | 1" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-primary to-accent text-white p-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/30 transition transform hover:-translate-y-0.5 mt-4 flex justify-center items-center gap-2">
+                                    <span data-i18n="btn_submit">تأكيد الحجز</span> <i class="fas fa-arrow-left mt-1 rtl-flip"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Footer -->
+            <footer class="bg-secondary border-t border-slate-800 text-slate-400 py-8 text-center">
+                <div class="flex items-center justify-center gap-2 mb-4 text-white">
+                    <i class="fas fa-droplet text-primary"></i>
+                    <span class="text-xl font-bold" data-i18n="brand_name">لغريسي لافاج</span>
+                </div>
+                <p>&copy; 2026 Laghrissi Lavage. All rights reserved. (Demo Version)</p>
+            </footer>
+        </div>
+
+        <!-- Staff Page Content (Hidden by default) -->
+        <div id="staff-page" class="hidden min-h-screen bg-slate-50">
+            <!-- Dashboard Nav -->
+            <div class="bg-secondary text-white shadow-xl sticky top-0 z-40">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg">
+                                <i class="fas fa-chart-pie text-sm"></i>
+                            </div>
+                            <h1 class="text-xl font-bold tracking-wide text-white" data-i18n="staff_title">لوحة تحكم الإدارة</h1>
+                        </div>
+                        <button id="btn-logout" class="bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white px-4 py-2 rounded-lg transition shadow-sm flex items-center gap-2 text-sm font-bold border border-red-500/20">
+                            <i class="fas fa-sign-out-alt"></i> <span data-i18n="nav_home">خروج</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 mt-8 pb-12 grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Dashboard Stats (Fake but looks cool) -->
+                <div class="lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-xl"><i class="fas fa-users"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 font-semibold" data-i18n="stat_clients">إجمالي العملاء</p>
+                            <h3 class="text-2xl font-bold text-slate-800" id="total-clients-count">0</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl"><i class="fas fa-car-side"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 font-semibold" data-i18n="stat_today">سيارات اليوم</p>
+                            <h3 class="text-2xl font-bold text-slate-800">12</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Client Form -->
+                <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow-lg border border-slate-100 lg:sticky lg:top-24">
+                    <h2 class="text-xl font-bold mb-6 text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-4">
+                        <i class="fas fa-user-plus text-primary"></i> <span data-i18n="add_client_title">إضافة عميل جديد</span>
+                    </h2>
+                    <form id="add-client-form" class="space-y-5">
+                        <div>
+                            <label class="block text-slate-700 text-sm font-bold mb-2" data-i18n="label_fname">الاسم الشخصي</label>
+                            <input type="text" id="client-fname" class="w-full border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-primary/50 outline-none bg-slate-50 focus:bg-white transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 text-sm font-bold mb-2" data-i18n="label_lname">الاسم العائلي</label>
+                            <input type="text" id="client-lname" class="w-full border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-primary/50 outline-none bg-slate-50 focus:bg-white transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 text-sm font-bold mb-2" data-i18n="label_phone">رقم الهاتف</label>
+                            <input type="tel" id="client-phone" class="w-full border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-primary/50 outline-none bg-slate-50 focus:bg-white transition text-start" dir="ltr" required>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 text-sm font-bold mb-2" data-i18n="label_plate">رقم السيارة</label>
+                            <input type="text" id="client-plate" class="w-full border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-primary/50 outline-none bg-slate-50 focus:bg-white transition uppercase text-center font-mono tracking-widest" dir="ltr" placeholder="1234 | A | 1" required>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white p-3.5 rounded-xl font-bold hover:bg-primary/90 transition shadow-lg shadow-primary/20 mt-4 flex justify-center items-center gap-2">
+                            <i class="fas fa-save"></i> <span data-i18n="btn_add">حفظ العميل</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Client List Table -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-address-book text-primary"></i> <span data-i18n="clients_list_title">سجل العملاء</span>
+                        </h2>
+                    </div>
+                    <div class="overflow-x-auto no-scrollbar">
+                        <table class="w-full text-start border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider font-bold">
+                                    <th class="py-4 px-6 text-start" data-i18n="th_name">العميل</th>
+                                    <th class="py-4 px-6 text-start" data-i18n="th_phone">رقم الاتصال</th>
+                                    <th class="py-4 px-6 text-start" data-i18n="th_plate">اللوحة المعدنية</th>
+                                    <th class="py-4 px-6 text-center w-24" data-i18n="th_actions">إدارة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clients-tbody" class="divide-y divide-slate-100 text-slate-700">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="no-clients-msg" class="text-center py-20 px-6 text-slate-400 hidden flex-col items-center justify-center">
+                        <div class="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-folder-open text-4xl text-slate-300"></i>
+                        </div>
+                        <span class="text-lg font-semibold" data-i18n="msg_no_clients">لا توجد بيانات للعملاء حتى الآن.</span>
+                        <p class="text-sm mt-2">قم بإضافة عميل جديد من القائمة الجانبية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIN Modal (Sleek Glass Design) -->
+        <div id="pin-modal" class="fixed inset-0 glass-dark hidden flex items-center justify-center z-[100] transition-opacity duration-300 opacity-0 px-4">
+            <div class="bg-white p-8 rounded-[2rem] shadow-2xl max-w-sm w-full transform transition-all duration-300 scale-95 opacity-0 relative overflow-hidden" id="pin-modal-content">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary to-accent"></div>
+                <div class="text-center mb-8 mt-2">
+                    <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 text-secondary shadow-inner border border-slate-100">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800" data-i18n="pin_title">المصادقة المطلوبة</h2>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="pin_subtitle">أدخل الرمز السري للوصول للوحة التحكم</p>
+                </div>
+                <input type="password" id="pin-input" class="w-full border-2 border-slate-200 p-4 rounded-2xl text-center text-4xl tracking-[0.5em] focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none mb-2 transition font-mono bg-slate-50 focus:bg-white" placeholder="••••" maxlength="4">
+                <div class="h-6 mb-6 text-center">
+                    <p id="pin-error" class="text-red-500 text-sm font-bold hidden animate-pulse" data-i18n="msg_wrong_pin">الرمز السري غير صحيح!</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="btn-cancel-pin" class="flex-1 bg-slate-100 text-slate-700 p-4 rounded-xl hover:bg-slate-200 transition font-bold" data-i18n="btn_close">إلغاء</button>
+                    <button id="btn-submit-pin" class="flex-1 bg-secondary text-white p-4 rounded-xl hover:bg-slate-800 transition shadow-lg font-bold" data-i18n="btn_login">دخول</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Modal (For Booking Unavailable) -->
+        <div id="msg-modal" class="fixed inset-0 glass-dark hidden flex items-center justify-center z-[100] transition-opacity duration-300 opacity-0 px-4">
+            <div class="bg-white p-10 rounded-[2rem] shadow-2xl max-w-sm w-full text-center transform transition-all duration-300 scale-95 opacity-0" id="msg-modal-content">
+                <div class="w-24 h-24 bg-amber-50 rounded-full flex items-center justify-center text-5xl mx-auto mb-6 text-amber-500 shadow-inner">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-2" data-i18n="msg_sorry">عذراً!</h3>
+                <p id="msg-content" class="text-slate-600 font-medium mb-8 leading-relaxed"></p>
+                <button id="btn-close-msg" class="w-full bg-slate-800 text-white px-8 py-4 rounded-xl hover:bg-slate-900 transition shadow-lg font-bold" data-i18n="btn_close">حسناً، إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Translations Object
+        const translations = {
+            ar: {
+                brand_name: "لغريسي لافاج",
+                nav_prices: "الأسعار والأوقات",
+                nav_book: "حجز موعد",
+                nav_staff: "دخول العمال",
+                hero_badge: "✨ العناية الفائقة بسيارتك",
+                hero_title_1: "نُعيد لسيارتك",
+                hero_title_2: "بريق الوكالة",
+                hero_desc: "خدمات غسيل وتنظيف احترافية بأعلى معايير الجودة، لأن سيارتك تستحق الأفضل.",
+                feat_1_title: "جودة عالية",
+                feat_1_desc: "مواد تنظيف أصلية وآمنة",
+                feat_2_title: "سرعة في الأداء",
+                feat_2_desc: "لا وقت ضائع في الانتظار",
+                feat_3_title: "عناية بالبيئة",
+                feat_3_desc: "استهلاك مرشد للمياه",
+                prices_main_title: "خدماتنا وأسعارنا",
+                prices_main_desc: "نقدم باقة متنوعة من الخدمات تناسب جميع أنواع السيارات وبأسعار تنافسية.",
+                price_small_title: "سيارة صغيرة",
+                price_large_title: "سيارة كبيرة / 4x4",
+                badge_popular: "الأكثر طلباً",
+                price_carpet_title: "غسيل الزرابي",
+                per_meter: "MAD / m²",
+                inc_wash: "غسيل خارجي احترافي",
+                inc_vac: "تنظيف داخلي بالمكنسة",
+                inc_tire: "تلميع الإطارات",
+                inc_deep: "غسيل عميق للزرابي",
+                inc_smell: "إزالة البقع والروائح",
+                inc_dry: "تجفيف احترافي",
+                hours_title: "أوقات العمل",
+                hours_desc: "يومياً من 09:00 صباحاً إلى 08:00 ليلاً",
+                price_note: "* هذه الأثمنة مبدئية وتتغير حسب حالة السيارة وحجمها.",
+                book_title: "احجز موعدك الآن",
+                book_subtitle: "وفر وقتك واحجز موعداً لغسيل سيارتك بخطوات بسيطة. سنتواصل معك لتأكيد الموعد بأقرب وقت.",
+                label_fname: "الاسم الشخصي",
+                label_lname: "الاسم العائلي",
+                label_phone: "رقم الهاتف",
+                label_plate: "رقم اللوحة",
+                btn_submit: "تأكيد الحجز",
+                msg_sorry: "عذراً!",
+                msg_unavailable: "نعتذر، خدمة الحجز الإلكتروني غير متوفرة حالياً في هذه النسخة التجريبية.",
+                staff_title: "لوحة تحكم الإدارة",
+                nav_home: "خروج",
+                stat_clients: "إجمالي العملاء",
+                stat_today: "نشاط اليوم",
+                pin_title: "المصادقة المطلوبة",
+                pin_subtitle: "أدخل الرمز السري للوصول للوحة التحكم",
+                btn_login: "تأكيد الدخول",
+                msg_wrong_pin: "الرمز السري غير صحيح!",
+                add_client_title: "إضافة عميل جديد",
+                btn_add: "حفظ بيانات العميل",
+                clients_list_title: "سجل العملاء",
+                th_name: "العميل",
+                th_phone: "رقم الاتصال",
+                th_plate: "اللوحة المعدنية",
+                th_actions: "إدارة",
+                btn_delete: "حذف",
+                btn_close: "إغلاق",
+                msg_no_clients: "لا توجد بيانات للعملاء حتى الآن."
+            },
+            fr: {
+                brand_name: "Laghrissi Lavage",
+                nav_prices: "Prix & Horaires",
+                nav_book: "Réserver",
+                nav_staff: "Espace Staff",
+                hero_badge: "✨ Soin Premium Auto",
+                hero_title_1: "Redonnez à votre voiture",
+                hero_title_2: "Son Éclat Neuf",
+                hero_desc: "Services de lavage et nettoyage professionnels avec les plus hauts standards de qualité.",
+                feat_1_title: "Haute Qualité",
+                feat_1_desc: "Produits de nettoyage sûrs",
+                feat_2_title: "Service Rapide",
+                feat_2_desc: "Pas d'attente inutile",
+                feat_3_title: "Écologique",
+                feat_3_desc: "Consommation d'eau réduite",
+                prices_main_title: "Nos Services & Prix",
+                prices_main_desc: "Nous offrons une variété de services adaptés à tous les types de voitures.",
+                price_small_title: "Petite Voiture",
+                price_large_title: "Grande Voiture / 4x4",
+                badge_popular: "Populaire",
+                price_carpet_title: "Lavage Tapis",
+                per_meter: "MAD / m²",
+                inc_wash: "Lavage extérieur pro",
+                inc_vac: "Aspiration intérieure",
+                inc_tire: "Nettoyage des pneus",
+                inc_deep: "Lavage en profondeur",
+                inc_smell: "Élimination des taches",
+                inc_dry: "Séchage professionnel",
+                hours_title: "Heures d'ouverture",
+                hours_desc: "Tous les jours de 09:00 à 20:00",
+                price_note: "* Ces prix sont initiaux et varient selon l'état du véhicule.",
+                book_title: "Réservez Maintenant",
+                book_subtitle: "Gagnez du temps et réservez un lavage. Nous vous contacterons pour confirmer.",
+                label_fname: "Prénom",
+                label_lname: "Nom",
+                label_phone: "Téléphone",
+                label_plate: "Plaque d'immatriculation",
+                btn_submit: "Confirmer",
+                msg_sorry: "Désolé!",
+                msg_unavailable: "Le service de réservation en ligne n'est pas disponible dans cette version démo.",
+                staff_title: "Tableau de Bord",
+                nav_home: "Quitter",
+                stat_clients: "Total Clients",
+                stat_today: "Activité du Jour",
+                pin_title: "Authentification",
+                pin_subtitle: "Entrez le code PIN pour accéder",
+                btn_login: "Connexion",
+                msg_wrong_pin: "Code PIN incorrect!",
+                add_client_title: "Nouveau Client",
+                btn_add: "Enregistrer Client",
+                clients_list_title: "Registre des Clients",
+                th_name: "Client",
+                th_phone: "Téléphone",
+                th_plate: "Plaque",
+                th_actions: "Action",
+                btn_delete: "Supprimer",
+                btn_close: "Fermer",
+                msg_no_clients: "Aucun client trouvé pour le moment."
+            },
+            en: {
+                brand_name: "Laghrissi Lavage",
+                nav_prices: "Prices & Hours",
+                nav_book: "Book Now",
+                nav_staff: "Staff Access",
+                hero_badge: "✨ Premium Auto Care",
+                hero_title_1: "Give Your Car",
+                hero_title_2: "A Showroom Shine",
+                hero_desc: "Professional washing and cleaning services with the highest quality standards.",
+                feat_1_title: "High Quality",
+                feat_1_desc: "Safe cleaning products",
+                feat_2_title: "Fast Service",
+                feat_2_desc: "No unnecessary waiting",
+                feat_3_title: "Eco-Friendly",
+                feat_3_desc: "Optimized water usage",
+                prices_main_title: "Services & Pricing",
+                prices_main_desc: "We offer a variety of services tailored for all types of vehicles.",
+                price_small_title: "Small Car",
+                price_large_title: "Large Car / SUV",
+                badge_popular: "Most Popular",
+                price_carpet_title: "Carpet Washing",
+                per_meter: "MAD / m²",
+                inc_wash: "Pro exterior wash",
+                inc_vac: "Interior vacuum",
+                inc_tire: "Tire dressing",
+                inc_deep: "Deep cleaning",
+                inc_smell: "Stain & odor removal",
+                inc_dry: "Pro drying",
+                hours_title: "Working Hours",
+                hours_desc: "Daily from 09:00 AM to 08:00 PM",
+                price_note: "* Prices are starting estimates and vary by vehicle condition.",
+                book_title: "Book Your Slot",
+                book_subtitle: "Save time and book a wash easily. We will contact you to confirm.",
+                label_fname: "First Name",
+                label_lname: "Last Name",
+                label_phone: "Phone Number",
+                label_plate: "License Plate",
+                btn_submit: "Confirm Booking",
+                msg_sorry: "Oops!",
+                msg_unavailable: "Online booking is not available in this demo version.",
+                staff_title: "Management Dashboard",
+                nav_home: "Logout",
+                stat_clients: "Total Clients",
+                stat_today: "Today's Activity",
+                pin_title: "Authentication",
+                pin_subtitle: "Enter PIN to access dashboard",
+                btn_login: "Login",
+                msg_wrong_pin: "Incorrect PIN!",
+                add_client_title: "Add New Client",
+                btn_add: "Save Client",
+                clients_list_title: "Clients Directory",
+                th_name: "Client Name",
+                th_phone: "Phone",
+                th_plate: "Plate",
+                th_actions: "Manage",
+                btn_delete: "Delete",
+                btn_close: "Close",
+                msg_no_clients: "No client data available yet."
+            }
+        };
+
+        let currentLang = 'fr';
+        let clients = JSON.parse(localStorage.getItem('carWashClients')) || [];
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('glass', 'shadow-md');
+                nav.classList.remove('bg-transparent', 'border-transparent');
+            } else {
+                // Keep it glass but remove heavy shadow at top
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        function saveClients() {
+            localStorage.setItem('carWashClients', JSON.stringify(clients));
+            document.getElementById('total-clients-count').textContent = clients.length;
+        }
+
+        function renderClients() {
+            const tbody = document.getElementById('clients-tbody');
+            const noMsg = document.getElementById('no-clients-msg');
+            document.getElementById('total-clients-count').textContent = clients.length;
+            tbody.innerHTML = '';
+            
+            if (clients.length === 0) {
+                noMsg.classList.remove('hidden');
+                noMsg.classList.add('flex');
+            } else {
+                noMsg.classList.add('hidden');
+                noMsg.classList.remove('flex');
+                clients.forEach((client, index) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50 transition duration-150 group';
+                    tr.innerHTML = `
+                        <td class="py-4 px-6 whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">
+                                    ${client.fname.charAt(0).toUpperCase()}
+                                </div>
+                                <div class="font-bold text-slate-800">${client.fname} ${client.lname}</div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-6 whitespace-nowrap text-slate-600 font-medium" dir="ltr">${client.phone}</td>
+                        <td class="py-4 px-6 whitespace-nowrap">
+                            <span class="bg-slate-100 text-slate-800 px-4 py-1.5 rounded-lg font-mono text-sm border border-slate-200 shadow-sm uppercase tracking-wider block w-max" dir="ltr">${client.plate}</span>
+                        </td>
+                        <td class="py-4 px-6 text-center">
+                            <button onclick="deleteClient(${index})" class="text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 w-9 h-9 rounded-xl transition flex items-center justify-center mx-auto opacity-50 group-hover:opacity-100" title="${translations[currentLang].btn_delete}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        window.deleteClient = function(index) {
+            clients.splice(index, 1);
+            saveClients();
+            renderClients();
+        }
+
+        document.getElementById('add-client-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fname = document.getElementById('client-fname').value.trim();
+            const lname = document.getElementById('client-lname').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const plate = document.getElementById('client-plate').value.trim();
+            
+            if(fname && lname && phone && plate) {
+                clients.unshift({ fname, lname, phone, plate });
+                saveClients();
+                renderClients();
+                e.target.reset();
+                document.getElementById('client-fname').focus();
+            }
+        });
+
+        // Language Update Function
+        function updateLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT' && el.hasAttribute('placeholder')) {
+                        // Don't replace placeholders that are static examples like plate numbers
+                    } else {
+                        // Preserve icon if it exists
+                        let html = el.innerHTML;
+                        if (html.includes('<i')) {
+                            // Simple replace of text node only, ignoring icons
+                            // This is a naive approach but works for the current structure
+                             const temp = document.createElement('div');
+                             temp.innerHTML = html;
+                             Array.from(temp.childNodes).forEach(node => {
+                                 if(node.nodeType === 3 && node.textContent.trim().length > 0) {
+                                    node.textContent = ' ' + translations[lang][key] + ' ';
+                                 }
+                             });
+                             // If no text node was replaced (e.g. structure changed), fallback
+                             if(temp.textContent.trim() === '') {
+                                 el.innerHTML = el.innerHTML.replace(/<[^>]*>/g, (match) => match) + translations[lang][key];
+                             } else {
+                                el.innerHTML = temp.innerHTML;
+                             }
+                        } else {
+                            el.textContent = translations[lang][key];
+                        }
+                    }
+                }
+            });
+
+            // Special handling for mixed icon/text elements if the automated approach fails
+            document.querySelector('[data-i18n="nav_book"]').innerHTML = lang === 'ar' ? 'حجز موعد الآن' : translations[lang]['nav_book'];
+            document.querySelector('a[href="#book"][class*="bg-gradient"]').innerHTML = `<i class="fas fa-calendar-check"></i> <span>${translations[lang]['nav_book']}</span>`;
+            document.querySelector('a[href="#prices"][class*="bg-white/10"]').innerHTML = `<i class="fas fa-tags"></i> <span>${translations[lang]['nav_prices']}</span>`;
+            document.querySelector('#btn-staff-access').innerHTML = `<i class="fas fa-lock text-slate-400 group-hover:text-primary transition"></i> <span class="hidden sm:inline">${translations[lang]['nav_staff']}</span>`;
+            
+            const btnSubmit = document.querySelector('button[type="submit"][class*="bg-gradient"]');
+            btnSubmit.innerHTML = `<span>${translations[lang]['btn_submit']}</span> <i class="fas fa-arrow-${lang === 'ar' ? 'left' : 'right'} mt-1"></i>`;
+
+            // Update document direction and font based on language
+            const docEl = document.documentElement;
+            if (lang === 'ar') {
+                docEl.setAttribute('dir', 'rtl');
+                docEl.lang = 'ar';
+                document.body.style.fontFamily = "'Cairo', sans-serif";
+            } else {
+                docEl.setAttribute('dir', 'ltr');
+                docEl.lang = lang;
+                document.body.style.fontFamily = "'Montserrat', sans-serif";
+            }
+            
+            renderClients();
+        }
+
+        document.getElementById('lang-select').addEventListener('change', (e) => {
+            updateLanguage(e.target.value);
+        });
+
+        // Initialize App
+        updateLanguage('fr');
+        renderClients();
+
+        // Modal Utilities
+        function openModal(modalId, contentId) {
+            const modal = document.getElementById(modalId);
+            const content = document.getElementById(contentId);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal(modalId, contentId) {
+            const modal = document.getElementById(modalId);
+            const content = document.getElementById(contentId);
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Booking Message Modal
+        const msgModalId = 'msg-modal';
+        const msgModalContentId = 'msg-modal-content';
+        const msgContent = document.getElementById('msg-content');
+
+        function showMsg(key) {
+            msgContent.textContent = translations[currentLang][key] || key;
+            openModal(msgModalId, msgModalContentId);
+        }
+
+        document.getElementById('btn-close-msg').addEventListener('click', () => {
+            closeModal(msgModalId, msgModalContentId);
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault(); 
+            showMsg('msg_unavailable');
+        });
+
+        // PIN Authentication Logic
+        const pinModalId = 'pin-modal';
+        const pinModalContentId = 'pin-modal-content';
+        const pinInput = document.getElementById('pin-input');
+        const pinError = document.getElementById('pin-error');
+        const mainPage = document.getElementById('main-page');
+        const staffPage = document.getElementById('staff-page');
+        const navbar = document.getElementById('navbar');
+
+        document.getElementById('btn-staff-access').addEventListener('click', () => {
+            openModal(pinModalId, pinModalContentId);
+            pinInput.value = '';
+            pinError.classList.add('hidden');
+            setTimeout(() => pinInput.focus(), 300);
+        });
+
+        document.getElementById('btn-cancel-pin').addEventListener('click', () => {
+            closeModal(pinModalId, pinModalContentId);
+        });
+
+        document.getElementById('btn-submit-pin').addEventListener('click', () => {
+            if (pinInput.value === '60') {
+                closeModal(pinModalId, pinModalContentId);
+                setTimeout(() => {
+                    mainPage.classList.add('hidden');
+                    navbar.classList.add('hidden');
+                    staffPage.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }, 300);
+            } else {
+                pinError.classList.remove('hidden');
+                pinInput.classList.add('border-red-500', 'ring-2', 'ring-red-100');
+                setTimeout(() => {
+                    pinInput.classList.remove('border-red-500', 'ring-2', 'ring-red-100');
+                }, 1000);
+                pinInput.value = '';
+                pinInput.focus();
+            }
+        });
+
+        pinInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('btn-submit-pin').click();
+            }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            staffPage.classList.add('hidden');
+            mainPage.classList.remove('hidden');
+            navbar.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
